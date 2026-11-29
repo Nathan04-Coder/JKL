@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="shortcut icon" href="img/JKL.png">
+    <meta name="author" content="CodePixar">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta charset="UTF-8">
+    <title>JKL VinceFurniture</title>
+    <link rel="stylesheet" href="css/linearicons.css">
+    <link rel="stylesheet" href="css/owl.carousel.css">
+    <link rel="stylesheet" href="css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/themify-icons.css">
+    <link rel="stylesheet" href="css/nice-select.css">
+    <link rel="stylesheet" href="css/nouislider.min.css">
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/category.css">
+    <style>
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .error-message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .time-slot.selected {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body id="category">
+    <header class="header_area sticky-header">
+        <div class="main_menu">
+            <nav class="navbar navbar-expand-lg navbar-light main_box">
+                <div class="container">
+                    <a class="navbar-brand logo_h" href="index.php"><img src="img/JKL.png" alt="JKL Home & Build Logo" class="logo">
+                        <span class="site-name"> <strong>Vince Furniture</strong></span></a>
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+                     aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <div class="collapse navbar-collapse offset" id="navbarSupportedContent">
+                        <ul class="nav navbar-nav menu_nav ml-auto">
+                            <li class="nav-item"><a class="nav-link" href="index.php">Home</a></li>
+                            <li class="nav-item active"><a class="nav-link" href="category.php">Packages</a></li>    
+                            <li class="nav-item"><a class="nav-link" href="about.php">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.php">Contact</a></li>
+                            <?php if(isset($_SESSION['user_id'])): ?>
+                                <li class="nav-item"><a class="nav-link" href="profile.php">Profile</a></li>
+                                <li class="nav-item"><a class="nav-link" href="logout.php">Log out</a></li>
+                            <?php else: ?>
+                                <li class="nav-item"><a class="nav-link" href="login.php">Log in</a></li>
+                            <?php endif; ?>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="banner-area organic-breadcrumb">
+        <div class="container">
+            <div class="breadcrumb-banner d-flex flex-wrap align-items-center justify-content-end">
+                <div class="col-first">
+                    <h1>Package Category</h1>
+                    <nav class="d-flex align-items-center">
+                        <a href="index.php">Home<span class="lnr lnr-arrow-right"></span></a>
+                        <a href="#">Package<span class="lnr lnr-arrow-right"></span></a>
+                        <a href="category.php">Furniture Category</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End Banner Area -->
+
+    <!-- START PRIMARY  -->
+    <main class="container" style="margin-top: 3rem;">
+        <?php if(isset($_SESSION['order_success'])): ?>
+            <div class="success-message">
+                <?php 
+                    echo $_SESSION['order_success']; 
+                    unset($_SESSION['order_success']);
+                ?>
+            </div>
+        <?php endif; ?>
+        
+        <?php if(isset($error_message)): ?>
+            <div class="error-message">
+                <?php echo $error_message; ?>
+            </div>
+        <?php endif; ?>
+        
+        <div class="search-filter-container">
+            <div class="search-box-container">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search for packages...">
+                    <button class="clear-search" id="clear-search">×</button>
+                </div>
+                <button class="search-button" id="search-button">Search</button>
+            </div>
+            
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="category-filter">Category</label>
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                        <option value="bed">Bed</option>
+                        <option value="wardrobe">Wardrobe</option>
+                        <option value="kitchen_cabinet">Kitchen Cabinet</option>
+                        <option value="table_chairs">Table & Chairs</option>
+                        <option value="sala_set">Sala Set</option>
+                        <option value="door">Door</option>
+                        <option value="parquet">Parquet</option>
+                        <option value="window">Window</option>
+                        <option value="window_grill">Window Grill</option>
+                        <option value="gate">Gate</option>
+                        <option value="railings">Railings</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="Packages-grid" id="Packages-container">
+            <!-- Packages will be populated by JavaScript -->
+        </div>
+    </main>
+    
+    <!-- Package Detail Modal -->
+    <div id="Package-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="close-modal">&times;</span>
+            <div id="Package-detail" class="Package-detail">
+                <!-- Package detail content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    <!-- END PRIMARY  -->
+
+    <!-- START FOOTER -->
+    <footer class="footer-area section_gap">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="single-footer-widget">
+                        <h6>About Us</h6>
+                        <p>
+                            Vince Furniture offers high-quality, custom-made furniture for homes and offices. 
+                            We specialize in wooden furniture, interior works, and metal/stainless products.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 col-sm-6">
+                    <div class="single-footer-widget">
+                        <h6>Newsletter</h6>
+                        <p>Stay updated with our latest offers</p>
+                        <div id="mc_embed_signup">
+                            <form target="_blank" novalidate="true" action="https://spondonit.us12.list-manage.com/subscribe/post?u=1462626880ade1ac87bd9c93a&amp;id=92a4423d01"
+                                method="get" class="form-inline">
+                                <div class="d-flex flex-row">
+                                    <input class="form-control" name="EMAIL" placeholder="Enter Email" 
+                                        onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter Email'"
+                                        required type="email">
+                                    <button class="click-btn btn btn-default">
+                                        <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                    <div style="position: absolute; left: -5000px;">
+                                        <input name="b_36c4fd991d266f23781ded980_aefe40901a" tabindex="-1" value="" type="text">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="single-footer-widget mail-chimp">
+                        <h6 class="mb-20">Instagram Feed</h6>
+                        <ul class="instafeed d-flex flex-wrap">
+                            <li><img src="img/i1.jpg" alt="Furniture design"></li>
+                            <li><img src="img/i2.jpg" alt="Furniture design"></li>
+                            <li><img src="img/i3.jpg" alt="Furniture design"></li>
+                            <li><img src="img/i4.jpg" alt="Furniture design"></li>
+                            <li><img src="img/i5.jpg" alt="Furniture design"></li>
+                            <li><img src="img/i6.jpg" alt="Furniture design"></li>
+                            <li><img src="img/i7.jpg" alt="Furniture design"></li>
+                            <li><img src="img/i8.jpg" alt="Furniture design"></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 col-sm-6">
+                    <div class="single-footer-widget">
+                        <h6>Follow Us</h6>
+                        <p>Let us be social</p>
+                        <div class="footer-social d-flex align-items-center">
+                            <a href="#" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fa fa-twitter"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+                            <a href="#" aria-label="Pinterest"><i class="fa fa-pinterest"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom d-flex justify-content-center align-items-center flex-wrap">
+                <p class="footer-text m-0">
+                    Copyright &copy;<script>document.write(new Date().getFullYear());</script> 
+                    All rights reserved | Vince Furniture
+                </p>
+            </div>
+        </div>
+    </footer>
+    <!-- loader -->
+    <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/bootstrap-datepicker.js"></script>
+    <script src="js/scrollax.min.js"></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCjCGmQ0Uq4exrzdcL6rvxywDDOvfAu6eE"></script>
+    <script src="js/gmaps.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/Orders.js"></script>
+</body>
+</html>
